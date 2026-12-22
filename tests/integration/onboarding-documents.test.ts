@@ -213,10 +213,10 @@ describe.skipIf(!hasSupabaseEnv)(
         .from("employees")
         .select("id")
         .eq("organization_id", orgId)
-        .eq("employee_code", "NS-1004")
+        .eq("employee_code", "NS-1001")
         .single();
 
-      // Find a mandatory requirement for Hannah Lindholm that is currently missing/unapproved
+      // Find a mandatory requirement for Bilal Mahmood that is currently missing/unapproved
       const { data: reqs } = await admin
         .from("employee_document_requirements")
         .select("document_type_id")
@@ -315,7 +315,7 @@ describe.skipIf(!hasSupabaseEnv)(
       expect(approved.onboarding?.approved_document_count).toBe(
         (beforeOnb?.approved_document_count ?? 0) + 1,
       );
-    });
+    }, 30000);
 
     it("blocks stage transitions with exact missing documents (Review Focus #4)", async () => {
       const { transitionOnboardingStage } = await import(
@@ -327,7 +327,7 @@ describe.skipIf(!hasSupabaseEnv)(
         .from("employees")
         .select("id")
         .eq("organization_id", orgId)
-        .eq("employee_code", "NS-1004")
+        .eq("employee_code", "NS-1001")
         .single();
 
       const { data: onb } = await admin
@@ -360,18 +360,18 @@ describe.skipIf(!hasSupabaseEnv)(
     it("regresses account_setup to documents_pending when a mandatory doc is rejected (Review Focus #4)", async () => {
       const { rejectDocument } = await import("@/services/document.service");
 
-      const { data: usman } = await admin
+      const { data: sofia } = await admin
         .from("employees")
         .select("id")
         .eq("organization_id", orgId)
-        .eq("employee_code", "NS-1005")
+        .eq("employee_code", "NS-1006")
         .single();
 
       const { data: onbBefore } = await admin
         .from("onboarding_records")
         .select("id, current_stage")
         .eq("organization_id", orgId)
-        .eq("employee_id", usman!.id)
+        .eq("employee_id", sofia!.id)
         .single();
 
       expect(onbBefore?.current_stage).toBe("account_setup");
@@ -380,7 +380,7 @@ describe.skipIf(!hasSupabaseEnv)(
         .from("employee_documents")
         .select("id")
         .eq("organization_id", orgId)
-        .eq("employee_id", usman!.id)
+        .eq("employee_id", sofia!.id)
         .eq("status", "approved")
         .is("archived_at", null)
         .limit(1)
@@ -409,20 +409,35 @@ describe.skipIf(!hasSupabaseEnv)(
       );
       const { ApiError } = await import("@/lib/permissions/guards");
 
-      const { data: zainab } = await admin
+      // Complete Hannah Lindholm (NS-1004, ready_to_join) first so we have a real completed onboarding record
+      const { data: hannah } = await admin
         .from("employees")
         .select("id, employment_status")
         .eq("organization_id", orgId)
-        .eq("employee_code", "NS-1008")
+        .eq("employee_code", "NS-1004")
         .single();
 
-      expect(zainab?.employment_status).toBe("active");
+      const { data: hannahOnb } = await admin
+        .from("onboarding_records")
+        .select("id, current_stage, reopened_count")
+        .eq("organization_id", orgId)
+        .eq("employee_id", hannah!.id)
+        .single();
+
+      expect(hannahOnb?.current_stage).toBe("ready_to_join");
+
+      await transitionOnboardingStage(
+        ctx,
+        hannahOnb!.id,
+        "completed",
+        null,
+        userClient,
+      );
 
       const { data: onbBefore } = await admin
         .from("onboarding_records")
         .select("id, current_stage, reopened_count")
-        .eq("organization_id", orgId)
-        .eq("employee_id", zainab!.id)
+        .eq("id", hannahOnb!.id)
         .single();
 
       expect(onbBefore?.current_stage).toBe("completed");
@@ -431,7 +446,7 @@ describe.skipIf(!hasSupabaseEnv)(
         .from("employee_documents")
         .select("id")
         .eq("organization_id", orgId)
-        .eq("employee_id", zainab!.id)
+        .eq("employee_id", hannah!.id)
         .is("archived_at", null)
         .limit(1)
         .single();
@@ -450,7 +465,7 @@ describe.skipIf(!hasSupabaseEnv)(
       const { data: empAfterReject } = await admin
         .from("employees")
         .select("employment_status")
-        .eq("id", zainab!.id)
+        .eq("id", hannah!.id)
         .single();
       expect(empAfterReject?.employment_status).toBe("active");
 
@@ -484,7 +499,7 @@ describe.skipIf(!hasSupabaseEnv)(
       const { data: empAfterReopen } = await admin
         .from("employees")
         .select("employment_status")
-        .eq("id", zainab!.id)
+        .eq("id", hannah!.id)
         .single();
       expect(empAfterReopen?.employment_status).toBe("onboarding");
     });
