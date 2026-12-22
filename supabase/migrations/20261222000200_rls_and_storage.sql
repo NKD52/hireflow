@@ -287,6 +287,7 @@ CREATE POLICY "employee_documents_insert_scoped"
     OR (
       organization_id IN (SELECT public.auth_org_ids())
       AND employee_id = public.auth_org_employee_id(organization_id)
+      AND status IN ('missing', 'uploaded', 'pending_review')
     )
   );
 
@@ -320,6 +321,7 @@ CREATE POLICY "document_versions_select_scoped"
       SELECT 1
       FROM public.employee_documents d
       WHERE d.id = document_versions.document_id
+        AND d.organization_id = document_versions.organization_id
         AND d.employee_id = public.auth_org_employee_id(document_versions.organization_id)
     )
   );
@@ -332,6 +334,7 @@ CREATE POLICY "document_versions_insert_scoped"
       SELECT 1
       FROM public.employee_documents d
       WHERE d.id = document_versions.document_id
+        AND d.organization_id = document_versions.organization_id
         AND d.employee_id = public.auth_org_employee_id(document_versions.organization_id)
     )
   );
@@ -348,6 +351,7 @@ CREATE POLICY "document_reviews_select_scoped"
       SELECT 1
       FROM public.employee_documents d
       WHERE d.id = document_reviews.document_id
+        AND d.organization_id = document_reviews.organization_id
         AND d.employee_id = public.auth_org_employee_id(document_reviews.organization_id)
     )
   );
@@ -451,6 +455,7 @@ CREATE POLICY "task_comments_select_scoped"
       SELECT 1
       FROM public.tasks t
       WHERE t.id = task_comments.task_id
+        AND t.organization_id = task_comments.organization_id
         AND (
           t.employee_id = public.auth_org_employee_id(task_comments.organization_id)
           OR t.assignee_id = auth.uid()
@@ -465,6 +470,16 @@ CREATE POLICY "task_comments_insert_scoped"
     OR (
       organization_id IN (SELECT public.auth_org_ids())
       AND author_id = auth.uid()
+      AND EXISTS (
+        SELECT 1
+        FROM public.tasks t
+        WHERE t.id = task_comments.task_id
+          AND t.organization_id = task_comments.organization_id
+          AND (
+            t.employee_id = public.auth_org_employee_id(task_comments.organization_id)
+            OR t.assignee_id = auth.uid()
+          )
+      )
     )
   );
 

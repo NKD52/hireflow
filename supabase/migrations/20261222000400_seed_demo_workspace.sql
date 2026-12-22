@@ -471,7 +471,7 @@ BEGIN
       (p_org_id, v_ob_id, 'collect_docs', 'Collect required position documents', 'documents_pending', true, (i IN (2, 3, 4)), CASE WHEN i IN (2, 3, 4) THEN now() - interval '4 days' END, 2),
       (p_org_id, v_ob_id, 'verify_docs', 'HR document verification sign-off', 'verification_complete', true, (i IN (3, 4)), CASE WHEN i IN (3, 4) THEN now() - interval '3 days' END, 3),
       (p_org_id, v_ob_id, 'account_provisioning', 'Provision company email, laptop & software access', 'account_setup', true, (i = 3), CASE WHEN i = 3 THEN now() - interval '1 day' END, 4),
-      (p_org_id, v_ob_id, 'day1_orientation', 'Schedule Day-1 orientation & notify manager', 'ready_to_join', true, false, NULL, 5);
+      (p_org_id, v_ob_id, 'day1_orientation', 'Schedule Day-1 orientation & notify manager', 'ready_to_join', true, (i = 3), CASE WHEN i = 3 THEN now() - interval '12 hours' END, 5);
   END LOOP;
 
   -- Also create 21 onboarding records for employees 11..31 (total = 25 active onboarding)
@@ -636,12 +636,23 @@ BEGIN
   END LOOP;
 
   -- 10. Tasks (60 tasks, including Sofia Alvarez's 2 overdue IT/HR onboarding tasks)
-  -- Scenario 6: Sofia Alvarez 2 overdue tasks
+  -- Scenario 6: Sofia Alvarez 2 overdue tasks (single-row inserts to avoid P0003 on RETURNING INTO)
   INSERT INTO public.tasks (organization_id, employee_id, onboarding_id, assignee_id, title, description, status, priority, due_date)
-  VALUES
-    (p_org_id, e_sofia, ob_sofia, p_owner_user_id, 'Provision laptop & corporate VPN for Sofia Alvarez', 'Ship MacBook Pro and configure Northstar SSO + VPN credentials.', 'in_progress', 'urgent', CURRENT_DATE - 3),
-    (p_org_id, e_sofia, ob_sofia, p_owner_user_id, 'Grant CRM & Sales Hub permissions for Sofia Alvarez', 'Assign Sales Representative seat and territory pipeline access.', 'todo', 'high', CURRENT_DATE - 1)
+  VALUES (
+    p_org_id, e_sofia, ob_sofia, p_owner_user_id,
+    'Provision laptop & corporate VPN for Sofia Alvarez',
+    'Ship MacBook Pro and configure Northstar SSO + VPN credentials.',
+    'in_progress', 'urgent', CURRENT_DATE - 3
+  )
   RETURNING id INTO v_task_id;
+
+  INSERT INTO public.tasks (organization_id, employee_id, onboarding_id, assignee_id, title, description, status, priority, due_date)
+  VALUES (
+    p_org_id, e_sofia, ob_sofia, p_owner_user_id,
+    'Grant CRM & Sales Hub permissions for Sofia Alvarez',
+    'Assign Sales Representative seat and territory pipeline access.',
+    'todo', 'high', CURRENT_DATE - 1
+  );
 
   INSERT INTO public.task_comments (organization_id, task_id, author_id, body)
   VALUES (p_org_id, v_task_id, p_owner_user_id, 'Followed up with IT operations — awaiting courier tracking number.');
@@ -847,4 +858,5 @@ BEGIN
 END;
 $$;
 
-GRANT EXECUTE ON FUNCTION public.seed_demo_workspace(uuid, uuid) TO authenticated, service_role;
+REVOKE ALL ON FUNCTION public.seed_demo_workspace(uuid, uuid) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.seed_demo_workspace(uuid, uuid) TO service_role;

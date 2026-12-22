@@ -26,7 +26,7 @@ RETURNS TABLE (
 LANGUAGE plpgsql
 STABLE
 SECURITY DEFINER
-SET search_path = public
+SET search_path = public, extensions
 AS $$
 DECLARE
   v_email text := lower(trim(COALESCE(p_email, '')));
@@ -34,6 +34,11 @@ DECLARE
   v_code text := upper(trim(COALESCE(p_employee_code, '')));
   v_name text := trim(regexp_replace(COALESCE(p_full_name, ''), '\s+', ' ', 'g'));
 BEGIN
+  IF auth.uid() IS NOT NULL AND NOT public.is_hr_or_admin(p_org_id) THEN
+    RAISE EXCEPTION 'Forbidden: insufficient privileges to check duplicates for this organization'
+      USING ERRCODE = 'insufficient_privilege';
+  END IF;
+
   RETURN QUERY
   WITH scored AS (
     SELECT
@@ -119,6 +124,20 @@ BEGIN
 
   IF NOT FOUND THEN
     RAISE EXCEPTION 'Onboarding record % not found', p_onboarding_id;
+  END IF;
+
+  -- Enforce tenant & role scoping for authenticated callers
+  IF auth.uid() IS NOT NULL THEN
+    IF NOT (
+      v_rec.organization_id IN (SELECT public.auth_org_ids())
+      AND (
+        public.is_hr_or_admin(v_rec.organization_id)
+        OR v_rec.employee_id = public.auth_org_employee_id(v_rec.organization_id)
+      )
+    ) THEN
+      RAISE EXCEPTION 'Forbidden: insufficient privileges to recalculate this onboarding record'
+        USING ERRCODE = 'insufficient_privilege';
+    END IF;
   END IF;
 
   -- Refresh expiry statuses for the employee's active approved/expiring_soon/expired docs
@@ -263,6 +282,11 @@ DECLARE
   v_id uuid;
   v_count integer := 0;
 BEGIN
+  IF auth.uid() IS NOT NULL AND NOT public.is_hr_or_admin(p_org_id) THEN
+    RAISE EXCEPTION 'Forbidden: insufficient privileges to reconcile onboarding summaries for this organization'
+      USING ERRCODE = 'insufficient_privilege';
+  END IF;
+
   FOR v_id IN
     SELECT id
     FROM public.onboarding_records
@@ -345,7 +369,19 @@ BEGIN
   WHERE id = v_rec.employee_id
   FOR UPDATE;
 
-  -- Verify actor authorization
+  -- Verify actor authorization & prevent actor spoofing
+  IF auth.uid() IS NOT NULL THEN
+    IF NOT public.is_hr_or_admin(v_rec.organization_id) THEN
+      RAISE EXCEPTION 'Forbidden: only Admin and HR Manager roles can transition onboarding stages'
+        USING ERRCODE = 'insufficient_privilege';
+    END IF;
+
+    IF p_actor_id IS NULL OR p_actor_id <> auth.uid() THEN
+      RAISE EXCEPTION 'Forbidden: actor_id must match the authenticated user'
+        USING ERRCODE = 'insufficient_privilege';
+    END IF;
+  END IF;
+
   IF p_actor_id IS NOT NULL THEN
     SELECT om.role, COALESCE(p.full_name, p.email, 'HR User')
     INTO v_actor_role, v_actor_name
@@ -356,7 +392,8 @@ BEGIN
     LIMIT 1;
 
     IF v_actor_role IS NULL OR v_actor_role NOT IN ('admin', 'hr_manager') THEN
-      RAISE EXCEPTION 'Forbidden: only Admin and HR Manager roles can transition onboarding stages';
+      RAISE EXCEPTION 'Forbidden: only Admin and HR Manager roles can transition onboarding stages'
+        USING ERRCODE = 'insufficient_privilege';
     END IF;
   ELSE
     v_actor_name := 'System';
@@ -595,9 +632,15 @@ BEGIN
 END;
 $$;
 
--- Grants for authenticated & service_role
+-- Least-privilege execution grants (revoke PUBLIC & anon on all SECURITY DEFINER RPCs)
+REVOKE ALL ON FUNCTION public.check_employee_duplicates(uuid, text, text, text, text, uuid) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.recalculate_onboarding_summary(uuid) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.reconcile_onboarding_summaries(uuid) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.transition_onboarding_stage(uuid, text, uuid, text) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.cleanup_expired_demo_workspaces() FROM PUBLIC, anon, authenticated;
+
 GRANT EXECUTE ON FUNCTION public.check_employee_duplicates(uuid, text, text, text, text, uuid) TO authenticated, service_role;
 GRANT EXECUTE ON FUNCTION public.recalculate_onboarding_summary(uuid) TO authenticated, service_role;
 GRANT EXECUTE ON FUNCTION public.reconcile_onboarding_summaries(uuid) TO authenticated, service_role;
 GRANT EXECUTE ON FUNCTION public.transition_onboarding_stage(uuid, text, uuid, text) TO authenticated, service_role;
-GRANT EXECUTE ON FUNCTION public.cleanup_expired_demo_workspaces() TO authenticated, service_role;
+GRANT EXECUTE ON FUNCTION public.cleanup_expired_demo_workspaces() TO service_role;
