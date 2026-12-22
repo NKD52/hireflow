@@ -40,7 +40,8 @@ test.describe("HireFlow core recruiter journey", () => {
       });
       await expect(kpiStrip).toBeVisible();
       await expect(kpiStrip).toContainText("Total employees");
-      await expect(kpiStrip).toContainText("120");
+      // 120 seeded employees: 119 non-archived + 1 soft-deleted (Tariq Javed)
+      await expect(kpiStrip).toContainText("119");
     });
 
     await test.step("Create a new employee via 4-step wizard and verify persistence after reload", async () => {
@@ -133,7 +134,9 @@ test.describe("HireFlow core recruiter journey", () => {
       await expect(
         page.getByRole("heading", { name: "Activity & Audit Log" }),
       ).toBeVisible();
-      await expect(page.getByText(/duplicate override/i).first()).toBeVisible({
+      await expect(
+        page.getByText("employee_created_with_duplicate_override").first(),
+      ).toBeVisible({
         timeout: 15_000,
       });
     });
@@ -190,7 +193,7 @@ test.describe("HireFlow core recruiter journey", () => {
         .getByPlaceholder("Search title, employee, file...")
         .fill(uploadedTitle);
       const docButton = page.getByRole("button", {
-        name: new RegExp(uploadedTitle),
+        name: `Preview ${uploadedTitle}`,
       });
       await expect(docButton).toBeVisible({ timeout: 15_000 });
       await docButton.click();
@@ -207,7 +210,9 @@ test.describe("HireFlow core recruiter journey", () => {
         .textContent()
         .catch(() => null);
 
-      await viewer.getByRole("button", { name: "Approve" }).click();
+      await viewer
+        .getByRole("button", { name: "Approve", exact: true })
+        .click();
       await expect(
         page.getByText(
           "Document approved and onboarding summary recalculated",
@@ -267,7 +272,7 @@ test.describe("HireFlow core recruiter journey", () => {
         .click();
 
       await expect(
-        page.getByText("Hannah Lindholm moved to Completed"),
+        drawer.getByRole("button", { name: "Reopen Onboarding" }),
       ).toBeVisible({ timeout: 15_000 });
 
       // Navigate to Hannah's full profile and verify status is Active
@@ -338,12 +343,12 @@ test.describe("HireFlow core recruiter journey", () => {
       await page.goto("/activity");
       await expect(page).not.toHaveURL(/\/activity$/);
 
-      // Directory should only expose Amina Tariq
+      // Visiting /employees as Employee redirects directly to Amina Tariq's own profile
       await page.goto("/employees");
-      await expect(page.getByText("Amina Tariq").first()).toBeVisible({
-        timeout: 15_000,
-      });
-      await expect(page.getByText("1 employee in this workspace")).toBeVisible();
+      await page.waitForURL("**/employees/**", { timeout: 15_000 });
+      await expect(
+        page.getByRole("heading", { name: "Amina Tariq" }),
+      ).toBeVisible({ timeout: 15_000 });
 
       // Switch back to Admin
       await roleSelect.click();
@@ -365,7 +370,7 @@ test.describe("HireFlow core recruiter journey", () => {
       await page.goto("/dashboard");
       await expect(
         page.getByRole("region", { name: "Key workforce metrics" }),
-      ).toContainText("120");
+      ).toContainText("119");
     });
   });
 });

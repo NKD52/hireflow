@@ -1113,8 +1113,7 @@ export async function getEmployeeProfile(
       `
       *,
       department:departments!employees_department_id_fkey(id, name, code),
-      position:positions!employees_position_id_fkey(id, title, level),
-      manager:employees!employees_manager_id_fkey(id, full_name, employee_code, email)
+      position:positions!employees_position_id_fkey(id, title, level)
       `,
     )
     .eq("organization_id", ctx.orgId)
@@ -1190,7 +1189,8 @@ export async function getEmployeeProfile(
 
   const entityIds = onboardingRow ? [employeeId, onboardingRow.id] : [employeeId];
 
-  const [{ data: steps }, { data: activityRows }] = await Promise.all([
+  const [{ data: steps }, { data: activityRows }, { data: managerRow }] =
+    await Promise.all([
     onboardingRow
       ? supabase
           .from("onboarding_steps")
@@ -1208,6 +1208,14 @@ export async function getEmployeeProfile(
       .in("entity_id", entityIds)
       .order("created_at", { ascending: false })
       .limit(50),
+    emp.manager_id
+      ? supabase
+          .from("employees")
+          .select("id, full_name, employee_code, email")
+          .eq("organization_id", ctx.orgId)
+          .eq("id", emp.manager_id)
+          .maybeSingle()
+      : Promise.resolve({ data: null }),
   ]);
 
   const reqByDocType = new Map(
@@ -1224,7 +1232,7 @@ export async function getEmployeeProfile(
     title: string;
     level: string | null;
   } | null;
-  const mgr = emp.manager as unknown as {
+  const mgr = managerRow as unknown as {
     id: string;
     full_name: string;
     employee_code: string;
