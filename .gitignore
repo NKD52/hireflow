@@ -18,6 +18,7 @@ test-results/
 
 # SDD & Tooling
 .superpowers/
+supabase/.temp/
 
 # OS & Logs
 .DS_Store
