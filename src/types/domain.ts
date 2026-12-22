@@ -72,6 +72,8 @@ export interface SessionContext {
   employeeId: string | null;
   isDemo: boolean;
   orgName: string;
+  userName?: string | null;
+  userEmail?: string | null;
 }
 
 export interface DuplicateMatch {
