@@ -52,8 +52,10 @@ export function LoginForm() {
     setFormError(null);
     setDemoLoading(true);
 
+    const supabase = createClient();
+    let signedIn = false;
+
     try {
-      const supabase = createClient();
       const { error: anonError } = await supabase.auth.signInAnonymously();
 
       if (anonError) {
@@ -64,12 +66,15 @@ export function LoginForm() {
         return;
       }
 
+      signedIn = true;
+
       const response = await fetch("/api/demo/create", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
       });
 
       if (!response.ok) {
+        await supabase.auth.signOut().catch(() => {});
         const payload = (await response.json().catch(() => null)) as {
           error?: { message?: string };
         } | null;
@@ -83,6 +88,9 @@ export function LoginForm() {
       router.push("/dashboard");
       router.refresh();
     } catch {
+      if (signedIn) {
+        await supabase.auth.signOut().catch(() => {});
+      }
       setFormError(
         "A network error occurred while launching the demo workspace.",
       );

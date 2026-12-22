@@ -48,7 +48,12 @@ export async function createDemoWorkspace(
 
   // Opportunistic cleanup of expired demo workspaces (non-fatal if it fails)
   try {
-    await admin.rpc("cleanup_expired_demo_workspaces");
+    const { error: cleanupError } = await admin.rpc(
+      "cleanup_expired_demo_workspaces",
+    );
+    if (cleanupError) {
+      console.warn("[demo] Opportunistic cleanup failed:", cleanupError);
+    }
   } catch (cleanupErr) {
     console.warn("[demo] Opportunistic cleanup failed:", cleanupErr);
   }
@@ -236,15 +241,31 @@ export async function resetDemoWorkspace(
   await deleteStoragePrefix(admin, ctx.orgId);
 
   // 2. Break circular FKs before deleting org-scoped child tables
-  await admin
+  const { error: clearMemberErr } = await admin
     .from("organization_members")
     .update({ employee_id: null })
     .eq("organization_id", ctx.orgId);
 
-  await admin
+  if (clearMemberErr) {
+    throw new ApiError(
+      500,
+      "DEMO_RESET_FAILED",
+      "Failed to detach workspace member employee links during demo reset",
+    );
+  }
+
+  const { error: clearDeptErr } = await admin
     .from("departments")
     .update({ head_employee_id: null })
     .eq("organization_id", ctx.orgId);
+
+  if (clearDeptErr) {
+    throw new ApiError(
+      500,
+      "DEMO_RESET_FAILED",
+      "Failed to clear department heads during demo reset",
+    );
+  }
 
   // 3. Delete org child data in FK-safe order
   const childTables = [
@@ -304,7 +325,11 @@ export async function resetDemoWorkspace(
   const nowIso = new Date().toISOString();
   const expiresAt = new Date(Date.now() + DEMO_TTL_MS).toISOString();
 
-  await Promise.all([
+  const [
+    { error: demoWsErr },
+    { error: orgErr },
+    { error: memberRoleErr },
+  ] = await Promise.all([
     admin
       .from("demo_workspaces")
       .update({
@@ -323,6 +348,14 @@ export async function resetDemoWorkspace(
       .eq("organization_id", ctx.orgId)
       .eq("user_id", ctx.userId),
   ]);
+
+  if (demoWsErr || orgErr || memberRoleErr) {
+    throw new ApiError(
+      500,
+      "DEMO_RESET_FAILED",
+      "Failed to finalize demo workspace reset metadata",
+    );
+  }
 
   return { ok: true };
 }
