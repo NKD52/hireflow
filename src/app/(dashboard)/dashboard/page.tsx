@@ -1,35 +1,21 @@
+import { DashboardView } from "@/features/dashboard/dashboard-view";
 import { requireSessionContext } from "@/lib/permissions/guards";
-import type { OrgRole } from "@/types/domain";
+import { getDashboardData } from "@/services/dashboard.service";
 
-const ROLE_LABELS: Record<OrgRole, string> = {
-  admin: "Admin",
-  hr_manager: "HR Manager",
-  employee: "Employee",
-};
+export const dynamic = "force-dynamic";
 
 export default async function DashboardPage() {
   const session = await requireSessionContext();
+  const initialData = await getDashboardData(session, "30d");
+  const firstName =
+    session.userName?.trim().split(/\s+/)[0] || "there";
 
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-1 border-b border-border pb-4">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          Overview
-        </h1>
-        <p className="text-sm text-muted-foreground">
-          {session.orgName} · Signed in as {ROLE_LABELS[session.role]}
-        </p>
-      </div>
-
-      <section className="rounded-[8px] border border-border bg-surface p-5">
-        <h2 className="text-sm font-semibold text-foreground">
-          Workspace Shell Ready
-        </h2>
-        <p className="mt-1 text-sm text-muted-foreground">
-          KPI metrics, onboarding bottlenecks, and operational queues will load
-          here in Milestone 1 Slice A.
-        </p>
-      </section>
-    </div>
+    <DashboardView
+      initialData={initialData}
+      firstName={firstName}
+      orgName={session.orgName}
+      role={session.role}
+    />
   );
 }

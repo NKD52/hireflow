@@ -6,19 +6,19 @@ import { usePathname, useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import { useQueryClient } from "@tanstack/react-query";
 import {
-  Bell,
   ChevronRight,
   HelpCircle,
   LogOut,
   Menu,
   Moon,
-  Search,
   Settings,
   Sun,
 } from "lucide-react";
 import { toast } from "sonner";
 import { QuickCreateMenu } from "@/components/layout/quick-create-menu";
 import { AvatarSquare } from "@/components/shared/avatar-square";
+import { CommandPalette } from "@/components/shared/command-palette";
+import { NotificationPopover } from "@/components/shared/notification-popover";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -100,7 +100,6 @@ export function Topbar({
   onOpenMobileMenu,
   commandPaletteSlot,
   notificationSlot,
-  onOpenCommandPalette,
 }: TopbarProps) {
   const pathname = usePathname();
   const router = useRouter();
@@ -197,36 +196,12 @@ export function Topbar({
       <div className="flex shrink-0 items-center gap-2">
         {/* Command Palette mount slot */}
         <div data-slot="command-palette">
-          {commandPaletteSlot ?? (
-            <button
-              type="button"
-              onClick={onOpenCommandPalette}
-              aria-label="Open command palette"
-              className="flex h-8 items-center gap-2 rounded-[6px] border border-border bg-canvas px-2.5 text-xs text-muted-foreground transition-colors hover:bg-subtle hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent cursor-pointer sm:w-52 sm:justify-between"
-            >
-              <span className="flex items-center gap-1.5">
-                <Search className="h-3.5 w-3.5 shrink-0" />
-                <span className="hidden sm:inline">Search workspace...</span>
-              </span>
-              <kbd className="hidden rounded-[4px] border border-border bg-surface px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground sm:inline-block">
-                Ctrl+K
-              </kbd>
-            </button>
-          )}
+          {commandPaletteSlot ?? <CommandPalette role={session.role} />}
         </div>
 
         {/* Notification Popover mount slot */}
         <div data-slot="notifications">
-          {notificationSlot ?? (
-            <Button
-              variant="ghost"
-              size="icon-sm"
-              aria-label="Notifications"
-              className="text-muted-foreground hover:text-foreground"
-            >
-              <Bell className="h-4 w-4" />
-            </Button>
-          )}
+          {notificationSlot ?? <NotificationPopover orgId={session.orgId} />}
         </div>
 
         {/* Theme toggle */}
