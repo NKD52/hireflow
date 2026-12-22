@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --canvas: #F7F8FA;
+  --surface: #FFFFFF;
+  --subtle: #F1F2F6;
+  --elevated: #F1F2F6;
+  --border: #E4E4E7;
+  --text-primary: #171717;
+  --text-secondary: #71717A;
+  --accent: #5046E5;
+  --accent-foreground: #FFFFFF;
+  --success: #15803D;
+  --warning: #B45309;
+  --error: #B91C1C;
+  --error-foreground: #FFFFFF;
+
+  --radius-modal: 10px;
+  --radius-panel: 8px;
+  --radius-control: 6px;
+  --radius-tag: 4px;
+}
+
+.dark {
+  --canvas: #0F1115;
+  --surface: #16181D;
+  --subtle: #1C1F26;
+  --elevated: #1C1F26;
+  --border: #272A33;
+  --text-primary: #F4F4F5;
+  --text-secondary: #A1A1AA;
+  --accent: #6366F1;
+  --accent-foreground: #FFFFFF;
+  --success: #22C55E;
+  --warning: #F59E0B;
+  --error: #EF4444;
+  --error-foreground: #FFFFFF;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-subtle: var(--subtle);
+  --color-elevated: var(--elevated);
+  --color-border: var(--border);
+  --color-foreground: var(--text-primary);
+  --color-muted-foreground: var(--text-secondary);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  --color-error-foreground: var(--error-foreground);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --radius-modal: var(--radius-modal);
+  --radius-panel: var(--radius-panel);
+  --radius-control: var(--radius-control);
+  --radius-tag: var(--radius-tag);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html,
+  body {
+    background-color: var(--canvas);
+    color: var(--text-primary);
+    font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-mono-tabular {
+  font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
