@@ -1011,6 +1011,35 @@ export interface Database {
         Args: Record<string, never>;
         Returns: number;
       };
+      approve_leave_request: {
+        Args: {
+          p_leave_request_id: string;
+          p_actor_id: string;
+        };
+        Returns: Database["public"]["Tables"]["leave_requests"]["Row"];
+      };
+      reject_leave_request: {
+        Args: {
+          p_leave_request_id: string;
+          p_actor_id: string;
+          p_reason: string;
+        };
+        Returns: Database["public"]["Tables"]["leave_requests"]["Row"];
+      };
+      cancel_leave_request: {
+        Args: {
+          p_leave_request_id: string;
+          p_actor_id: string;
+        };
+        Returns: Database["public"]["Tables"]["leave_requests"]["Row"];
+      };
+      run_scheduled_automations: {
+        Args: {
+          p_org_id: string;
+          p_actor_id: string;
+        };
+        Returns: Json;
+      };
     };
     Enums: Record<string, never>;
     CompositeTypes: Record<string, never>;
