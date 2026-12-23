@@ -304,7 +304,7 @@ export function EmployeeProfileView({
   const locationDisplay =
     employee.officeLocation ||
     [employee.city, employee.country].filter(Boolean).join(", ") ||
-    "—";
+    "-";
 
   return (
     <div className="space-y-5">
@@ -506,16 +506,16 @@ export function EmployeeProfileView({
                 </dd>
                 <dt className="text-muted-foreground">Phone</dt>
                 <dd className="tabular-nums font-medium text-foreground">
-                  {employee.phone ?? "—"}
+                  {employee.phone ?? "-"}
                 </dd>
                 <dt className="text-muted-foreground">City / Country</dt>
                 <dd className="font-medium text-foreground">
                   {[employee.city, employee.country].filter(Boolean).join(", ") ||
-                    "—"}
+                    "-"}
                 </dd>
                 <dt className="text-muted-foreground">Office location</dt>
                 <dd className="font-medium text-foreground">
-                  {employee.officeLocation ?? "—"}
+                  {employee.officeLocation ?? "-"}
                 </dd>
               </dl>
             </div>
@@ -531,11 +531,11 @@ export function EmployeeProfileView({
                 </dd>
                 <dt className="text-muted-foreground">Department</dt>
                 <dd className="font-medium text-foreground">
-                  {employee.department?.name ?? "—"}
+                  {employee.department?.name ?? "-"}
                 </dd>
                 <dt className="text-muted-foreground">Position</dt>
                 <dd className="font-medium text-foreground">
-                  {employee.position?.title ?? "—"}
+                  {employee.position?.title ?? "-"}
                 </dd>
                 <dt className="text-muted-foreground">Employment type</dt>
                 <dd className="font-medium text-foreground">
@@ -559,7 +559,7 @@ export function EmployeeProfileView({
                 Onboarding Progress
               </p>
               <p className="mt-1 tabular-nums text-2xl font-semibold text-foreground">
-                {onboarding ? `${onboarding.progressPercentage}%` : "—"}
+                {onboarding ? `${onboarding.progressPercentage}%` : "-"}
               </p>
               <p className="mt-1 text-xs text-muted-foreground">
                 {onboarding
@@ -921,7 +921,7 @@ export function EmployeeProfileView({
                           />
                         </td>
                         <td className="px-3 py-2.5 text-xs text-muted-foreground">
-                          {req.reason ?? "—"}
+                          {req.reason ?? "-"}
                         </td>
                       </tr>
                     );

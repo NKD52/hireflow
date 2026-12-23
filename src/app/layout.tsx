@@ -18,7 +18,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "HireFlow — Northstar Industries",
+  title: "HireFlow - Northstar Industries",
   description:
     "Candidate pipeline, onboarding, and employee workspace for Northstar Industries.",
 };

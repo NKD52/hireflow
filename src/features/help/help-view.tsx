@@ -17,7 +17,7 @@ const DEMO_SCENARIOS = [
   {
     name: "Bilal Mahmood",
     code: "NS-1001",
-    role: "Active employee — duplicate detection baseline",
+    role: "Active employee - duplicate detection baseline",
     tryThis:
       "Open Add Employee and enter bilal.mahmood@northstar-demo.io or Bilal M. to see exact-email blocking and fuzzy trigram warnings.",
     href: "/employees?search=Bilal+Mahmood",
@@ -25,7 +25,7 @@ const DEMO_SCENARIOS = [
   {
     name: "Kamran Siddiqui",
     code: "NS-1002",
-    role: "Archived employee — restore vs. re-create flow",
+    role: "Archived employee - restore vs. re-create flow",
     tryThis:
       "Test entering his email in Add Employee to see the non-blocking archived match with one-click Restore.",
     href: "/employees?search=Kamran+Siddiqui",
@@ -49,7 +49,7 @@ const DEMO_SCENARIOS = [
   {
     name: "Usman Qureshi",
     code: "NS-1005",
-    role: "Account Setup stage — compliance regression test",
+    role: "Account Setup stage - compliance regression test",
     tryThis:
       "Reject one of Usman's mandatory documents in the Split-Screen Viewer to see his onboarding regress to Documents Pending.",
     href: "/documents",
@@ -73,7 +73,7 @@ const DEMO_SCENARIOS = [
   {
     name: "Zainab Farooq",
     code: "NS-1008",
-    role: "Completed onboarding — active stability & audited Reopen",
+    role: "Completed onboarding - active stability & audited Reopen",
     tryThis:
       "Open Zainab's onboarding workspace to test that Completed records cannot be dragged backward without an audited Reopen reason.",
     href: "/onboarding",
@@ -159,7 +159,7 @@ export function HelpView() {
         <div className="flex items-center gap-2">
           <Sparkles className="h-4 w-4 text-accent" />
           <h2 className="text-base font-semibold text-foreground">
-            Quick Start — 8 Seeded Demo Scenarios
+            Quick Start - 8 Seeded Demo Scenarios
           </h2>
         </div>
         <p className="text-sm text-muted-foreground">
@@ -207,7 +207,7 @@ export function HelpView() {
       {/* Behind the Product */}
       <section className="space-y-3">
         <h2 className="text-base font-semibold text-foreground">
-          Behind the Product — Architecture & Engineering Notes
+          Behind the Product - Architecture & Engineering Notes
         </h2>
         <div className="space-y-3">
           {ARCHITECTURE_SECTIONS.map((sec) => {

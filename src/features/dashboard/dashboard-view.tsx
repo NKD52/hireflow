@@ -132,7 +132,7 @@ export function DashboardView({
             {greeting}, {firstName}
           </h1>
           <p className="tabular-nums text-sm text-muted-foreground">
-            {dateLabel} — {orgName}
+            {dateLabel} - {orgName}
           </p>
         </div>
 

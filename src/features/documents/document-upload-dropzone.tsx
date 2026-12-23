@@ -162,7 +162,7 @@ export function DocumentUploadDropzone({
         <DialogHeader>
           <DialogTitle>
             {replaceDocument
-              ? `Upload New Version — ${replaceDocument.title}`
+              ? `Upload New Version - ${replaceDocument.title}`
               : "Upload Employee Documents"}
           </DialogTitle>
           <DialogDescription>

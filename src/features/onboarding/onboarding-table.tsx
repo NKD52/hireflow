@@ -38,7 +38,7 @@ function getStageTone(stage: OnboardingStage): StatusTone {
 }
 
 function formatDate(dateStr: string | null): string {
-  if (!dateStr) return "—";
+  if (!dateStr) return "-";
   const parsed = new Date(`${dateStr}T00:00:00`);
   if (Number.isNaN(parsed.getTime())) return dateStr;
   return parsed.toLocaleDateString("en-US", {

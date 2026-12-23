@@ -230,7 +230,7 @@ export function ReportsView({ initialData, orgName }: ReportsViewProps) {
       {/* Print-only executive header */}
       <div className="hidden border-b border-border pb-3 print:block">
         <h1 className="text-lg font-semibold text-foreground">
-          {orgName} — HR Operations & Analytics Report
+          {orgName} - HR Operations & Analytics Report
         </h1>
         <p className="mt-1 tabular-nums text-xs text-muted-foreground">
           Period: {formatShortDate(activeData.filters.from)} to{" "}

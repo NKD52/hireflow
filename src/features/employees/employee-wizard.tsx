@@ -293,7 +293,7 @@ export function EmployeeWizard({
       }
       const data = await res.json();
       setDraftId(data.draft?.id ?? null);
-      toast.success("Draft saved — you can resume anytime");
+      toast.success("Draft saved - you can resume anytime");
     } catch (err) {
       toast.error((err as Error).message);
     } finally {
@@ -1005,14 +1005,14 @@ export function EmployeeWizard({
                   <p className="text-muted-foreground">
                     Phone:{" "}
                     <span className="font-medium text-foreground">
-                      {form.phone || "—"}
+                      {form.phone || "-"}
                     </span>
                   </p>
                   <p className="text-muted-foreground">
                     Location:{" "}
                     <span className="font-medium text-foreground">
                       {[form.city, form.country].filter(Boolean).join(", ") ||
-                        "—"}
+                        "-"}
                     </span>
                   </p>
                 </div>
@@ -1048,7 +1048,7 @@ export function EmployeeWizard({
                   <p className="text-muted-foreground">
                     Joining date:{" "}
                     <span className="tabular-nums font-medium text-foreground">
-                      {form.joiningDate || "—"}
+                      {form.joiningDate || "-"}
                     </span>
                   </p>
                 </div>

@@ -417,7 +417,7 @@ export async function getLeaveOverview(
         id: r.id,
         employeeId: r.employee_id,
         employeeName: emp?.fullName ?? "Unknown Employee",
-        employeeCode: emp?.employeeCode ?? "—",
+        employeeCode: emp?.employeeCode ?? "-",
         departmentId: emp?.departmentId ?? null,
         departmentName: emp?.departmentName ?? null,
         leaveTypeId: r.leave_type_id,

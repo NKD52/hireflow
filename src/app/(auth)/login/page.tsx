@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { LoginForm } from "@/features/auth/login-form";
 
 export const metadata: Metadata = {
-  title: "Sign in — HireFlow",
+  title: "Sign in - HireFlow",
   description:
     "Sign in to HireFlow or launch an isolated Northstar Industries demo workspace.",
 };

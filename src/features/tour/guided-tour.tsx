@@ -133,7 +133,7 @@ export const TOUR_STEPS: readonly GuidedTourStep[] = [
     category: "Automation & Audit",
     title: "Review Automated Activity",
     description:
-      "Execute scheduled HR automation rules on demand—such as expiry alerts, onboarding reminders, and overdue task escalations—and verify every action in the immutable audit log.",
+      "Execute scheduled HR automation rules on demand (expiry alerts, onboarding reminders, and overdue task escalations) and verify every action in the immutable audit log.",
     highlightLabel: "Trigger & verify",
     highlightDetail:
       "Click Run Now on /settings/automations, then open /activity to see the newly recorded automation runs and workspace audit trail.",

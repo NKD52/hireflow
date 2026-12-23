@@ -18,7 +18,7 @@ function toValidDate(date: string | Date | null | undefined): Date | null {
 export function formatShortDate(date: string | Date | null | undefined): string {
   const parsed = toValidDate(date);
   if (!parsed) {
-    return "—";
+    return "-";
   }
   return format(parsed, "MMM d, yyyy");
 }
@@ -28,7 +28,7 @@ export function formatRelativeDate(
 ): string {
   const parsed = toValidDate(date);
   if (!parsed) {
-    return "—";
+    return "-";
   }
   return formatDistanceToNowStrict(parsed, { addSuffix: true });
 }

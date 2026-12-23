@@ -32,13 +32,13 @@ function formatDiffEntries(
     const afterVal = next?.[key];
     const beforeStr =
       beforeVal === undefined || beforeVal === null
-        ? "—"
+        ? "-"
         : typeof beforeVal === "object"
           ? JSON.stringify(beforeVal)
           : String(beforeVal);
     const afterStr =
       afterVal === undefined || afterVal === null
-        ? "—"
+        ? "-"
         : typeof afterVal === "object"
           ? JSON.stringify(afterVal)
           : String(afterVal);

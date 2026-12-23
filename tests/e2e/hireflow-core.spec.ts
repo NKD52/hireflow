@@ -32,7 +32,7 @@ test.describe("HireFlow core recruiter journey", () => {
       });
       await expect(demoBanner).toBeVisible();
       await expect(demoBanner).toContainText(
-        "Demo workspace — All data is fictional",
+        "Demo workspace | All data is fictional",
       );
 
       const kpiStrip = page.getByRole("region", {

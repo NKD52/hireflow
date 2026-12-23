@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ResetPasswordForm } from "@/features/auth/reset-password-form";
 
 export const metadata: Metadata = {
-  title: "Reset password — HireFlow",
+  title: "Reset password - HireFlow",
   description: "Choose a new password for your HireFlow account.",
 };
 

@@ -976,7 +976,7 @@ export async function getReportsData(
         documentType: docTypeById.get(doc.document_type_id) ?? "Document",
         employeeId: doc.employee_id,
         employeeName: emp?.full_name ?? "Employee",
-        employeeCode: emp?.employee_code ?? "—",
+        employeeCode: emp?.employee_code ?? "-",
         department: emp?.department_id
           ? (deptById.get(emp.department_id) ?? "Unassigned")
           : "Unassigned",

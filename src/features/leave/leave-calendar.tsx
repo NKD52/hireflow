@@ -278,7 +278,7 @@ export function LeaveCalendar({
                           ? "text-success"
                           : "text-warning",
                       )}
-                      title={`${ev.employeeName} — ${ev.leaveTypeName} (${ev.status})`}
+                      title={`${ev.employeeName} - ${ev.leaveTypeName} (${ev.status})`}
                     >
                       {ev.employeeName}
                     </div>

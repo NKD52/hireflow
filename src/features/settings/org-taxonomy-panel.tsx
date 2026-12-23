@@ -269,10 +269,10 @@ export function OrgTaxonomyPanel({
                   {pos.title}
                 </TableCell>
                 <TableCell className="text-xs text-muted-foreground">
-                  {pos.departmentId ? (deptMap.get(pos.departmentId) ?? "—") : "—"}
+                  {pos.departmentId ? (deptMap.get(pos.departmentId) ?? "-") : "-"}
                 </TableCell>
                 <TableCell className="font-mono-tabular text-xs text-muted-foreground">
-                  {pos.level ?? "—"}
+                  {pos.level ?? "-"}
                 </TableCell>
                 <TableCell className="text-right">
                   <Button

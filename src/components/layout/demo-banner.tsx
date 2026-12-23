@@ -118,7 +118,7 @@ export function DemoBanner({ session }: DemoBannerProps) {
       >
         <div className="flex items-center min-w-0">
           <span className="truncate font-medium">
-            Demo workspace — All data is fictional
+            Demo workspace | All data is fictional
           </span>
         </div>
 

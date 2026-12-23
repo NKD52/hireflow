@@ -418,10 +418,10 @@ export function DocumentsView({
                     />
                   </TableCell>
                   <TableCell className="font-mono-tabular text-xs text-muted-foreground">
-                    {doc.versionNumber > 0 ? `v${doc.versionNumber}` : "—"}
+                    {doc.versionNumber > 0 ? `v${doc.versionNumber}` : "-"}
                   </TableCell>
                   <TableCell className="font-mono-tabular text-xs text-muted-foreground">
-                    {doc.expiresAt ?? "—"}
+                    {doc.expiresAt ?? "-"}
                   </TableCell>
                   <TableCell className="text-right">
                     <div className="inline-flex items-center justify-end gap-1">

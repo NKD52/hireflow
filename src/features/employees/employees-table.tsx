@@ -463,7 +463,7 @@ export function EmployeesTable({
         header: "Department",
         cell: ({ row }) => (
           <span className="whitespace-nowrap text-xs text-foreground">
-            {row.original.department?.name ?? "—"}
+            {row.original.department?.name ?? "-"}
           </span>
         ),
       },
@@ -472,7 +472,7 @@ export function EmployeesTable({
         header: "Designation",
         cell: ({ row }) => (
           <span className="block max-w-[170px] truncate text-xs text-muted-foreground">
-            {row.original.position?.title ?? "—"}
+            {row.original.position?.title ?? "-"}
           </span>
         ),
       },
@@ -495,7 +495,7 @@ export function EmployeesTable({
             [row.original.city, row.original.country]
               .filter(Boolean)
               .join(", ") ||
-            "—";
+            "-";
           return (
             <span className="block max-w-[150px] truncate text-xs text-muted-foreground">
               {loc}
@@ -549,7 +549,7 @@ export function EmployeesTable({
         cell: ({ row }) => {
           const ob = row.original.onboarding;
           if (!ob) {
-            return <span className="text-xs text-muted-foreground">—</span>;
+            return <span className="text-xs text-muted-foreground">-</span>;
           }
           const pct = Math.min(100, Math.max(0, ob.progressPercentage));
           return (

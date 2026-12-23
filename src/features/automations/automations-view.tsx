@@ -53,11 +53,11 @@ const EXECUTION_STATUS_META: Record<
 };
 
 function summarizePayload(payload: Record<string, unknown> | null): string {
-  if (!payload) return "—";
+  if (!payload) return "-";
   const entries = Object.entries(payload).filter(
     ([, value]) => value !== null && value !== undefined && value !== "",
   );
-  if (entries.length === 0) return "—";
+  if (entries.length === 0) return "-";
 
   const preferredKeys = [
     "employee_name",
@@ -531,7 +531,7 @@ export function AutomationsView({ initialData, role }: AutomationsViewProps) {
                           {retryingExecId === ex.id ? "Retrying..." : "Retry"}
                         </Button>
                       ) : (
-                        <span className="text-xs text-muted-foreground">—</span>
+                        <span className="text-xs text-muted-foreground">-</span>
                       )}
                     </TableCell>
                   </TableRow>

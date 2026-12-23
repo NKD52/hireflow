@@ -123,7 +123,7 @@ export function evaluateStageTransition(
     return { allowed: true };
   }
 
-  // Forward transition checks — enforce all prerequisite gates up to targetStage
+  // Forward transition checks - enforce all prerequisite gates up to targetStage
   const reasons: string[] = [];
 
   // Gate 1: documents_pending and beyond require employment details
