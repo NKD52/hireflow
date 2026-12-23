@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { KpiStrip } from "@/features/dashboard/kpi-strip";
 import { OperationalPanels } from "@/features/dashboard/operational-panels";
+import { ExploreFeaturesButton } from "@/features/tour/guided-tour";
 import { cn } from "@/lib/utils/cn";
 import type { DashboardData, DashboardRange } from "@/services/dashboard.service";
 import type { OrgRole } from "@/types/domain";
@@ -161,6 +162,8 @@ export function DashboardView({
               );
             })}
           </div>
+
+          <ExploreFeaturesButton />
 
           <Button
             variant="secondary"

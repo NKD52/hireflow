@@ -1,7 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { ChevronDown, ClipboardList, Plus, Upload, UserPlus } from "lucide-react";
+import {
+  CalendarPlus,
+  CheckSquare,
+  ChevronDown,
+  ClipboardList,
+  Plus,
+  Upload,
+  UserPlus,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -52,6 +60,20 @@ export function QuickCreateMenu({ role }: QuickCreateMenuProps) {
           <Link href="/documents?action=upload">
             <Upload className="h-4 w-4 text-muted-foreground" />
             <span>Upload Document</span>
+          </Link>
+        </DropdownMenuItem>
+        {canManagePeople ? (
+          <DropdownMenuItem asChild>
+            <Link href="/tasks?action=new">
+              <CheckSquare className="h-4 w-4 text-muted-foreground" />
+              <span>Create Task</span>
+            </Link>
+          </DropdownMenuItem>
+        ) : null}
+        <DropdownMenuItem asChild>
+          <Link href="/leave?action=new">
+            <CalendarPlus className="h-4 w-4 text-muted-foreground" />
+            <span>Request Leave</span>
           </Link>
         </DropdownMenuItem>
       </DropdownMenuContent>

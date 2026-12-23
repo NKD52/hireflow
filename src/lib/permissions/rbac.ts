@@ -40,7 +40,14 @@ export function canAccessRoute(role: OrgRole, pathname: string): boolean {
   }
 
   // role === "employee"
-  if (normalized === "/activity" || normalized.startsWith("/activity/")) {
+  if (
+    normalized === "/activity" ||
+    normalized.startsWith("/activity/") ||
+    normalized === "/reports" ||
+    normalized.startsWith("/reports/") ||
+    normalized === "/settings/automations" ||
+    normalized.startsWith("/settings/automations/")
+  ) {
     return false;
   }
 

@@ -6,7 +6,9 @@ import { useTheme } from "next-themes";
 import { useQuery } from "@tanstack/react-query";
 import {
   Activity,
+  BarChart3,
   Building2,
+  CalendarDays,
   CheckSquare,
   FileText,
   HelpCircle,
@@ -19,6 +21,7 @@ import {
   UserPlus,
   Users,
   Workflow,
+  Zap,
 } from "lucide-react";
 import {
   Command,
@@ -133,6 +136,24 @@ export function CommandPalette({ role }: CommandPaletteProps) {
       onSelect: () => navigate("/documents?action=upload"),
     });
 
+    if (canPerformAction(role, "create_employee")) {
+      items.push({
+        id: "create-task",
+        label: "Create task",
+        keywords: "todo hr checklist assign",
+        icon: <CheckSquare className="text-muted-foreground" />,
+        onSelect: () => navigate("/tasks?action=new"),
+      });
+    }
+
+    items.push({
+      id: "request-leave",
+      label: "Request leave",
+      keywords: "time off vacation sick wfh",
+      icon: <CalendarDays className="text-muted-foreground" />,
+      onSelect: () => navigate("/leave?action=new"),
+    });
+
     items.push({
       id: "toggle-theme",
       label:
@@ -181,9 +202,29 @@ export function CommandPalette({ role }: CommandPaletteProps) {
         icon: <FileText className="text-muted-foreground" />,
       },
       {
+        label: "Leave Management",
+        href: "/leave",
+        icon: <CalendarDays className="text-muted-foreground" />,
+      },
+      {
+        label: "Tasks",
+        href: "/tasks",
+        icon: <CheckSquare className="text-muted-foreground" />,
+      },
+      {
+        label: "Reports",
+        href: "/reports",
+        icon: <BarChart3 className="text-muted-foreground" />,
+      },
+      {
         label: "Activity Logs",
         href: "/activity",
         icon: <Activity className="text-muted-foreground" />,
+      },
+      {
+        label: "Workflow Automations",
+        href: "/settings/automations",
+        icon: <Zap className="text-muted-foreground" />,
       },
       {
         label: "Settings",

@@ -1,9 +1,10 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import { useTheme } from "next-themes";
 import { toast } from "sonner";
-import { Monitor, Moon, RotateCcw, Save, Sun } from "lucide-react";
+import { Monitor, Moon, RotateCcw, Save, Sun, Zap } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -130,14 +131,24 @@ export function SettingsView({ initialData, role, isDemo }: SettingsViewProps) {
 
   return (
     <div className="space-y-5">
-      <div>
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          Workspace Settings
-        </h1>
-        <p className="text-sm text-muted-foreground">
-          Configure personal preferences, HR taxonomy, document templates, and
-          workspace defaults.
-        </p>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h1 className="text-xl font-semibold tracking-tight text-foreground">
+            Workspace Settings
+          </h1>
+          <p className="text-sm text-muted-foreground">
+            Configure personal preferences, HR taxonomy, document templates, and
+            workspace defaults.
+          </p>
+        </div>
+        {isHrOrAdmin ? (
+          <Button variant="secondary" size="sm" asChild>
+            <Link href="/settings/automations">
+              <Zap className="mr-1.5 h-3.5 w-3.5 text-accent" />
+              Workflow Automations
+            </Link>
+          </Button>
+        ) : null}
       </div>
 
       <Tabs defaultValue="profile" className="space-y-4">

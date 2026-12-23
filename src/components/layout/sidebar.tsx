@@ -6,6 +6,9 @@ import { usePathname, useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   Activity,
+  BarChart3,
+  CalendarDays,
+  CheckSquare,
   ChevronsUpDown,
   ClipboardList,
   FileText,
@@ -16,6 +19,7 @@ import {
   PanelLeftOpen,
   Settings,
   Users,
+  Zap,
   type LucideIcon,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -66,15 +70,21 @@ const NAV_GROUPS: NavGroup[] = [
       { label: "Employees", href: "/employees", icon: Users },
       { label: "Onboarding", href: "/onboarding", icon: ClipboardList },
       { label: "Documents", href: "/documents", icon: FileText },
+      { label: "Leave Management", href: "/leave", icon: CalendarDays },
+      { label: "Tasks", href: "/tasks", icon: CheckSquare },
     ],
   },
   {
     label: "Insights",
-    items: [{ label: "Activity Logs", href: "/activity", icon: Activity }],
+    items: [
+      { label: "Reports", href: "/reports", icon: BarChart3 },
+      { label: "Activity Logs", href: "/activity", icon: Activity },
+    ],
   },
   {
     label: "System",
     items: [
+      { label: "Automations", href: "/settings/automations", icon: Zap },
       { label: "Settings", href: "/settings", icon: Settings },
       { label: "Help", href: "/help", icon: HelpCircle },
     ],
@@ -88,8 +98,8 @@ const ROLE_LABELS: Record<OrgRole, string> = {
 };
 
 function isNavItemActive(pathname: string, href: string): boolean {
-  if (href === "/dashboard") {
-    return pathname === "/dashboard";
+  if (href === "/dashboard" || href === "/settings") {
+    return pathname === href;
   }
   return pathname === href || pathname.startsWith(`${href}/`);
 }
