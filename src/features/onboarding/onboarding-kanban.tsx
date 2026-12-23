@@ -201,22 +201,9 @@ function KanbanColumn({
       )}
     >
       <div className="flex items-center justify-between border-b border-border bg-surface px-3 py-2.5 rounded-t-[8px]">
-        <div className="flex min-w-0 items-center gap-2">
-          <span
-            aria-hidden="true"
-            className={cn(
-              "h-1.5 w-1.5 shrink-0 rounded-[1px]",
-              stage === "completed"
-                ? "bg-success"
-                : stage === "documents_pending"
-                  ? "bg-warning"
-                  : "bg-accent",
-            )}
-          />
-          <h3 className="truncate text-xs font-semibold text-foreground">
-            {ONBOARDING_STAGE_LABELS[stage]}
-          </h3>
-        </div>
+        <h3 className="truncate text-xs font-semibold text-foreground">
+          {ONBOARDING_STAGE_LABELS[stage]}
+        </h3>
         <span className="rounded-[4px] border border-border bg-subtle px-1.5 py-0.5 font-mono-tabular text-[11px] font-medium text-muted-foreground">
           {items.length}
         </span>

@@ -116,11 +116,7 @@ export function DemoBanner({ session }: DemoBannerProps) {
         aria-label="Demo workspace controls"
         className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-subtle px-4 py-1.5 text-xs text-foreground sm:px-6"
       >
-        <div className="flex items-center gap-2 min-w-0">
-          <span
-            aria-hidden="true"
-            className="h-2 w-2 shrink-0 rounded-[2px] bg-warning"
-          />
+        <div className="flex items-center min-w-0">
           <span className="truncate font-medium">
             Demo workspace — All data is fictional
           </span>

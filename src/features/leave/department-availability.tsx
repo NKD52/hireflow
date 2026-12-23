@@ -250,17 +250,15 @@ export function DepartmentAvailability({
                           {dept.onLeaveEmployees.slice(0, 3).map((emp) => (
                             <span
                               key={`${emp.id}-${emp.startDate}`}
-                              className="inline-flex items-center gap-1.5 rounded-[4px] border border-border bg-subtle px-2 py-0.5 text-xs text-foreground"
+                              className={cn(
+                                "inline-flex items-center rounded-[4px] border border-border bg-subtle px-2 py-0.5 text-xs font-medium",
+                                emp.status === "approved"
+                                  ? "text-success"
+                                  : "text-warning",
+                              )}
                               title={`${emp.fullName}: ${emp.leaveTypeName} (${emp.startDate} to ${emp.endDate})`}
                             >
-                              <span
-                                aria-hidden="true"
-                                className={cn(
-                                  "inline-block h-1.5 w-1.5 shrink-0 rounded-[1px]",
-                                  emp.status === "approved" ? "bg-success" : "bg-warning",
-                                )}
-                              />
-                              <span>{emp.fullName}</span>
+                              {emp.fullName}
                             </span>
                           ))}
                           {dept.onLeaveEmployees.length > 3 ? (

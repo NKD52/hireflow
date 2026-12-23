@@ -204,17 +204,10 @@ export function NotificationPopover({ orgId }: NotificationPopoverProps) {
                   type="button"
                   onClick={() => handleSelectNotification(item)}
                   className={cn(
-                    "flex w-full items-start gap-2.5 px-3.5 py-3 text-left transition-colors hover:bg-subtle cursor-pointer",
-                    isUnread && "bg-subtle/50",
+                    "flex w-full items-start px-3.5 py-3 text-left transition-colors hover:bg-subtle cursor-pointer",
+                    isUnread && "bg-subtle/50 border-l-2 border-l-accent",
                   )}
                 >
-                  <span
-                    aria-hidden="true"
-                    className={cn(
-                      "mt-1.5 h-1.5 w-1.5 shrink-0 rounded-[1px]",
-                      isUnread ? "bg-accent" : "bg-transparent",
-                    )}
-                  />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-baseline justify-between gap-2">
                       <p className="truncate text-xs font-medium text-foreground">

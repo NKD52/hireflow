@@ -272,17 +272,15 @@ export function LeaveCalendar({
                   {visibleEvents.map((ev) => (
                     <div
                       key={ev.id}
-                      className="flex items-center gap-1 truncate rounded-[4px] border border-border bg-surface px-1.5 py-0.5 text-[11px] text-foreground"
+                      className={cn(
+                        "truncate rounded-[4px] border border-border bg-surface px-1.5 py-0.5 text-[11px] font-medium",
+                        ev.status === "approved"
+                          ? "text-success"
+                          : "text-warning",
+                      )}
                       title={`${ev.employeeName} — ${ev.leaveTypeName} (${ev.status})`}
                     >
-                      <span
-                        aria-hidden="true"
-                        className={cn(
-                          "inline-block h-1.5 w-1.5 shrink-0 rounded-[1px]",
-                          ev.status === "approved" ? "bg-success" : "bg-warning",
-                        )}
-                      />
-                      <span className="truncate">{ev.employeeName}</span>
+                      {ev.employeeName}
                     </div>
                   ))}
                   {overflowCount > 0 ? (
