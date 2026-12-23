@@ -13,6 +13,7 @@ import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { StatusIndicator } from "@/components/shared/status-indicator";
 import { OrgTaxonomyPanel } from "@/features/settings/org-taxonomy-panel";
 import { DocumentRequirementsPanel } from "@/features/settings/document-requirements-panel";
+import { LeavePoliciesPanel } from "@/features/settings/leave-policies-panel";
 import type { OrgRole } from "@/types/domain";
 import type { SettingsOverview } from "@/services/settings.service";
 
@@ -162,6 +163,9 @@ export function SettingsView({ initialData, role, isDemo }: SettingsViewProps) {
               <TabsTrigger value="positions">Job Positions</TabsTrigger>
               <TabsTrigger value="requirements">
                 Document Requirements
+              </TabsTrigger>
+              <TabsTrigger value="leave-policies">
+                Leave &amp; Holidays
               </TabsTrigger>
             </>
           ) : null}
@@ -328,6 +332,10 @@ export function SettingsView({ initialData, role, isDemo }: SettingsViewProps) {
                 positionRequirements={data.positionRequirements}
                 onMutated={refresh}
               />
+            </TabsContent>
+
+            <TabsContent value="leave-policies">
+              <LeavePoliciesPanel />
             </TabsContent>
           </>
         ) : null}
